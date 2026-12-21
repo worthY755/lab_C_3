@@ -18,5 +18,6 @@ void push_front(Deque *ptr_deque, int value);
 void push_back(Deque *ptr_deque, int value);
 Optional pop_front(Deque *ptr_deque);
 Optional pop_back(Deque *ptr_deque);
+int len_deque(Deque *ptr_deque);
 
 #endif // DEQUE_H

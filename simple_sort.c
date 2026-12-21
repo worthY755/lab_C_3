@@ -1,28 +1,40 @@
 #include <stdio.h>
 
-#include "deque.h"
+#include "sort.h"
 
+//реализация insertion_sort с помощью стека
 void insertion_sort(Deque *ptr_deque) {
-    if (is_empty(ptr_deque)) {
-        //pass
-    }
-    Deque temp_deque = {.back = NULL, .front = NULL};
-    Optional current_value = pop_front(ptr_deque);
-    Optional item;
-    Optional min_value;
+    Deque *ptr_sorted_deque = init_deque();
+    Deque *ptr_temp_deque = init_deque();
+    Optional current_value;
+    Optional support_value;
 
-    push_back(&temp_deque, current_value.value);
     current_value = pop_front(ptr_deque);
-    for (int current_len = 1; current_value.state; ++current_len) {
-        int count_shift = 0;
-        while (current_value.value >= temp_deque.front->value) {
-            item = pop_front(&temp_deque);
-            push_back(&temp_deque, item.value);
-            ++count_shift;
+    while (current_value.state) {
+        support_value = get_front(ptr_sorted_deque);
+        while (support_value.state && support_value.value > current_value.value) {
+            support_value = pop_front(ptr_sorted_deque);
+            push_front(ptr_temp_deque, support_value.value);
+            support_value = get_front(ptr_sorted_deque);
         }
-        push_back(&temp_deque, current_value.value);
-        for (int i = 0; i < current_len - count_shift; ++i) {
-            
+
+        push_front(ptr_sorted_deque, current_value.value);
+
+        support_value = pop_front(ptr_temp_deque);
+        while (support_value.state) {
+            push_front(ptr_sorted_deque, support_value.value);
+            support_value = pop_front(ptr_temp_deque);
         }
+
+        current_value = pop_front(ptr_deque);
     }
+
+    support_value = pop_front(ptr_sorted_deque);
+    while (support_value.state) {
+        push_front(ptr_deque, support_value.value);
+        support_value = pop_front(ptr_sorted_deque);
+    }
+
+    destroy_deque(ptr_sorted_deque);
+    destroy_deque(ptr_temp_deque);
 }

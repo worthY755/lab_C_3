@@ -29,7 +29,7 @@ void destroy_deque(Deque *ptr_deque) {
     Optional result;
     do {
         result = pop_front(ptr_deque);
-    } while (result.state == 1);
+    } while (result.state);
     free(ptr_deque);
 }
 
@@ -105,7 +105,7 @@ Optional pop_front(Deque *ptr_deque) {
     temp_ptr = ptr_deque->front;
     ptr_deque->front = temp_ptr->next;
     free(temp_ptr);
-    if (is_empty(ptr_deque)) {
+    if (ptr_deque->front == NULL) {
         ptr_deque->back = NULL;  
     } else {
         (ptr_deque->front)->prev = NULL;
@@ -124,8 +124,7 @@ Optional pop_back(Deque *ptr_deque) {
     temp_ptr = ptr_deque->back;
     ptr_deque->back = temp_ptr->prev;
     free(temp_ptr);
-    if (is_empty(ptr_deque)) {
-        
+    if (ptr_deque->back == NULL) {
         ptr_deque->front = NULL;
     } else {
         (ptr_deque->back)->next = NULL;
@@ -133,7 +132,27 @@ Optional pop_back(Deque *ptr_deque) {
     return result;
 }
 
+//=========================================================================================
 
+int len_deque(Deque *ptr_deque) {
+    int count_nodes = 0;
+    Deque *ptr_temp_deque = init_deque();
+    Optional current_value = pop_front(ptr_deque);
+    while (current_value.state) {
+        push_front(ptr_temp_deque, current_value.value);
+        current_value = pop_front(ptr_deque);
+        ++count_nodes;
+    }
+    current_value = pop_front(ptr_temp_deque);
+    while (current_value.state) {
+        push_front(ptr_deque, current_value.value);
+        current_value = pop_front(ptr_temp_deque);
+    }
+    destroy_deque(ptr_temp_deque);
+    return count_nodes;
+}
+
+//=========================================================================================
 
 /*int add_Node(deque *ptr_deque, int value, int index) {
     Node *temp_ptr;

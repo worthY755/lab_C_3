@@ -1,0 +1,9 @@
+#ifndef SORT_H
+#define SORT_H
+
+#include "deque.h"
+
+void insertion_sort(Deque *ptr_deque);
+void merge_sort(Deque *ptr_deque);
+
+#endif //SORT_H
