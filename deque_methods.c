@@ -154,6 +154,24 @@ int len_deque(Deque *ptr_deque) {
 
 //=========================================================================================
 
+void print_deque(Deque *ptr_deque) {
+    Deque *ptr_support_deque = init_deque();
+    Optional current_value = pop_front(ptr_deque);
+    while (current_value.state) {
+        printf("%d ", current_value.value);
+        push_front(ptr_support_deque, current_value.value);
+        current_value = pop_front(ptr_deque);
+    }
+    current_value = pop_front(ptr_support_deque);
+    while (current_value.state) {
+        push_front(ptr_deque, current_value.value);
+        current_value = pop_front(ptr_support_deque);
+    }
+    destroy_deque(ptr_support_deque);
+}
+
+//=========================================================================================
+
 /*int add_Node(deque *ptr_deque, int value, int index) {
     Node *temp_ptr;
     Node *ptr_new_Node = (Node *)malloc(sizeof(Node));
