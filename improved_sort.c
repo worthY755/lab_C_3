@@ -1,6 +1,7 @@
 #include "sort.h"
 #include <stdio.h>
 
+//=========================================================================================
 
 //алгоритм слияния двух стеков, сложность O(n)
 void merge(Deque *ptr_deque, Deque *ptr_first_deque, Deque *ptr_second_deque) {
@@ -81,3 +82,47 @@ void merge_sort(Deque *ptr_deque) {
         destroy_deque(ptr_support_deque);
     }
 }
+
+//=========================================================================================
+
+//Реализация quick_sort с помощью очереди
+void quick_sort(Deque *ptr_deque) {
+    int len = len_deque(ptr_deque);
+    if (len >= 2) {
+        Optional pivot = pop_front(ptr_deque);
+        Deque *ptr_left_deque = init_deque();
+        Deque *ptr_right_deque = init_deque();
+        Optional support_value = pop_front(ptr_deque);
+
+        while (support_value.state) {
+            if (support_value.value <= pivot.value) {
+                push_back(ptr_left_deque, support_value.value);
+            } else {
+                push_back(ptr_right_deque, support_value.value);
+            }
+            support_value = pop_front(ptr_deque);
+        }
+
+        quick_sort(ptr_left_deque);
+        quick_sort(ptr_right_deque);
+
+        support_value = pop_front(ptr_left_deque);
+        while (support_value.state) {
+            push_back(ptr_deque, support_value.value);
+            support_value = pop_front(ptr_left_deque);
+        }
+
+        push_back(ptr_deque, pivot.value);
+
+        support_value = pop_front(ptr_right_deque);
+        while (support_value.state) {
+            push_back(ptr_deque, support_value.value);
+            support_value = pop_front(ptr_right_deque);
+        }
+
+        destroy_deque(ptr_left_deque);
+        destroy_deque(ptr_right_deque);
+    }
+}
+
+//=========================================================================================
